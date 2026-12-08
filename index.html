@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Blocs de Gages</title>
+<meta name="description" content="Trouver, identifier et rejoindre les blocs d'escalade de Gages.">
+<meta name="theme-color" content="#1f3a32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Blocs de Gages</h1>
+        <p id="sous-titre">54 points · Aveyron</p>
+      </div>
+    </div>
+    <div class="top-actions">
+    <button class="top-btn pc-only" id="btn-site-pc" type="button">Le site</button>
+    <button class="top-btn pc-only" id="btn-menu-pc" type="button">Hors ligne &amp; installation</button>
+    <button class="icon-btn mobile-only" id="btn-menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    </div>
+  </header>
+
+  <!-- Vue carte -->
+  <section id="vue-carte" class="vue active" aria-label="Carte">
+    <div id="map"></div>
+    <div class="map-ctrls">
+      <button class="fab" id="btn-couche" aria-label="Changer de fond de carte" title="Fond de carte">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="fab" id="btn-locate" aria-label="Me localiser" title="Me localiser">
+        <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+      </button>
+    </div>
+    <button class="identify" id="btn-identifier">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9V5a2 2 0 0 1 2-2h4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+      Quel bloc devant moi ?
+    </button>
+  </section>
+
+  <!-- Vue liste -->
+  <section id="vue-liste" class="vue" aria-label="Liste des blocs">
+    <div class="search">
+      <input id="recherche" type="search" placeholder="Chercher un bloc…" autocomplete="off" aria-label="Chercher un bloc">
+    </div>
+    <div class="filtres" role="group" aria-label="Filtrer">
+      <button class="chip on" data-f="tous">Tous</button>
+      <button class="chip" data-f="topo">Topo (22)</button>
+      <button class="chip" data-f="favoris">★ Favoris</button>
+      <button class="chip" data-f="faits">✓ Faits</button>
+      <button class="chip" data-f="afaire">À faire</button>
+    </div>
+    <p class="tri" id="tri-info">Triés depuis l'entrée du site</p>
+    <ul id="liste" class="liste"></ul>
+  </section>
+
+  <nav class="tabbar" aria-label="Navigation">
+    <button class="tab active" data-vue="vue-carte">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
+      Carte
+    </button>
+    <button class="tab" data-vue="vue-liste">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 6h13M8 12h13M8 18h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4" cy="6" r="1.4" fill="currentColor"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/><circle cx="4" cy="18" r="1.4" fill="currentColor"/></svg>
+      Blocs
+    </button>
+    <button class="tab" id="btn-site" type="button">
+      <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Le site
+    </button>
+  </nav>
+
+  <!-- Fiche d'un bloc -->
+  <div class="sheet" id="fiche" role="dialog" aria-modal="true" aria-labelledby="fiche-nom" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <article class="sheet-body">
+      <div class="grip" data-close aria-hidden="true"></div>
+      <button class="close-btn" type="button" data-close aria-label="Fermer">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="photos" id="fiche-photos"></div>
+      <div class="fiche-head">
+        <div>
+          <p class="eyebrow" id="fiche-type">Bloc</p>
+          <h2 id="fiche-nom">—</h2>
+        </div>
+        <div class="toggles">
+          <button class="toggle" id="btn-fav" aria-pressed="false" aria-label="Favori">★</button>
+          <button class="toggle" id="btn-fait" aria-pressed="false" aria-label="Fait">✓</button>
+        </div>
+      </div>
+
+      <div class="guide" id="fiche-guide">
+        <div class="boussole" id="boussole" aria-hidden="true">
+          <span class="nord">N</span>
+          <svg viewBox="0 0 60 60" class="fleche" id="fleche"><path d="M30 6 42 46 30 39 18 46Z" fill="currentColor"/></svg>
+        </div>
+        <div class="guide-txt">
+          <p class="dist" id="fiche-dist">—</p>
+          <p class="cap" id="fiche-cap">Active la localisation pour être guidé</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="btn-guider">Me guider</button>
+        <a class="btn" id="btn-itineraire" target="_blank" rel="noopener">Itinéraire</a>
+        <button class="btn" id="btn-voir">Sur la carte</button>
+      </div>
+
+      <section class="pano" id="fiche-pano" hidden></section>
+
+      <section class="bloc-info">
+        <h3>Passages</h3>
+        <div id="fiche-passages"></div>
+        <div id="fiche-desc"></div>
+        <dl class="coords">
+          <dt>Coordonnées</dt>
+          <dd><span id="fiche-coords" class="mono"></span> <button class="lien" id="btn-copier">Copier</button></dd>
+        </dl>
+        <dl class="coords" id="fiche-extra"></dl>
+        <div id="fiche-liens"></div>
+      </section>
+    </article>
+  </div>
+
+  <!-- Identification -->
+  <div class="sheet" id="identif" role="dialog" aria-modal="true" aria-labelledby="identif-titre" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <article class="sheet-body">
+      <div class="grip" data-close aria-hidden="true"></div>
+      <button class="close-btn" type="button" data-close aria-label="Fermer">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="identif-titre">Quel bloc devant moi ?</h2>
+      <p class="muted" id="identif-info">Recherche de ta position…</p>
+      <ul class="candidats" id="candidats"></ul>
+    </article>
+  </div>
+
+  <!-- Le site -->
+  <div class="sheet" id="site" role="dialog" aria-modal="true" aria-labelledby="site-titre" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <article class="sheet-body">
+      <div class="grip" data-close aria-hidden="true"></div>
+      <button class="close-btn" type="button" data-close aria-label="Fermer">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="site-titre">Le site des blocs de Gages</h2>
+      <div id="site-contenu"><p class="muted">Chargement…</p></div>
+    </article>
+  </div>
+
+  <!-- Menu -->
+  <div class="sheet" id="menu" role="dialog" aria-modal="true" aria-labelledby="menu-titre" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <article class="sheet-body">
+      <div class="grip" data-close aria-hidden="true"></div>
+      <button class="close-btn" type="button" data-close aria-label="Fermer">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="menu-titre">Avant de partir</h2>
+      <div class="offline">
+        <p>Il y a souvent peu de réseau sur place. Télécharge la carte et les photos des blocs pendant que tu as du réseau.</p>
+        <button class="btn primary" id="btn-offline">Préparer la sortie hors ligne</button>
+        <div class="progress" id="offline-prog" hidden><div class="bar" id="offline-bar"></div></div>
+        <p class="muted small" id="offline-txt"></p>
+      </div>
+      <h3>Installer l'appli</h3>
+      <p class="small" id="install-txt">Sur iPhone : bouton Partager puis « Sur l'écran d'accueil ». Sur Android : menu ⋮ puis « Installer l'application ». Sur PC (Edge ou Chrome) : icône « Installer » à droite de la barre d'adresse.</p>
+      <button class="btn" id="btn-install" hidden>Installer sur ce téléphone</button>
+      <h3>Accès au site</h3>
+      <p class="small">Le point « entrée » marque le départ des blocs.</p>
+      <a class="btn" id="btn-acces" target="_blank" rel="noopener">Itinéraire en voiture jusqu'à l'entrée</a>
+      <p class="muted small credits">Données : carte uMap « blocs de Gages ». Fonds : IGN Géoplateforme. Grimpe à tes risques : vérifie toujours la réception et les parades.</p>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data/blocs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
