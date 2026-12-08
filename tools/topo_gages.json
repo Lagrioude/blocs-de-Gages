@@ -1,0 +1,54 @@
+{
+ "_note": "Données relevées dans le livret « Topo Blocs de Gages A4 » (22 blocs). umap = nom du point correspondant dans la carte uMap (null = absent de la carte).",
+ "blocs": [
+  {"n": 1, "nom": "16/9", "umap": "16/9", "page": 5, "lat": 44.398748, "lon": 2.684021, "alt": 633.58, "w3w": "bientôt.dénommer.colorier"},
+  {"n": 2, "nom": "La sentinelle", "umap": "sentinelle", "page": 6, "lat": 44.398694, "lon": 2.683831, "alt": 630.86, "w3w": "gîte.honneur.échapper"},
+  {"n": 3, "nom": "Le vestiaire", "umap": "vestiaire", "page": 7, "lat": 44.398704, "lon": 2.683556, "alt": 628.88, "w3w": "étroitement.lamer.jardiner"},
+  {"n": 4, "nom": "L'architrave", "umap": "architrave", "page": 8, "lat": 44.398543, "lon": 2.683293, "alt": 623.09, "w3w": "prédestiner.automnal.vitrons"},
+  {"n": 5, "nom": "La citadelle", "umap": "citadelle", "page": 8, "lat": 44.398498, "lon": 2.682783, "alt": 617.68, "w3w": "couleur.ajuster.salière"},
+  {"n": 6, "nom": "L'enclume", "umap": "enclume", "page": 9, "lat": 44.39889, "lon": 2.682612, "alt": 641.98, "w3w": "cogiter.marieur.flocon",
+   "passages": [
+    {"nom": "Face sud, à gauche", "niveau": "facile", "description": "tracé orangé"},
+    {"nom": "Face sud, au centre", "niveau": "assez difficile", "description": "tracé bleu"},
+    {"nom": "Face sud, à droite", "niveau": "difficile", "description": "tracé rouge"},
+    {"nom": "Face est, à gauche", "niveau": "assez difficile", "description": "tracé bleu"},
+    {"nom": "Face est, 2e depuis la gauche", "niveau": "facile", "description": "tracé orangé"},
+    {"nom": "Face est, 3e depuis la gauche", "niveau": "facile", "description": "tracé orangé"},
+    {"nom": "Face est, à droite", "niveau": "facile", "description": "tracé orangé"}
+   ],
+   "note_passages": "7 passages tracés sur les photos du topo. Leurs numéros et noms (1 à 7) restent à compléter."},
+  {"n": 7, "nom": "Le rocher de la chouette", "umap": "Rocher de la chouette", "page": 10, "lat": 44.398677, "lon": 2.682537, "alt": 630.55, "w3w": "accéder.couverte.clochette"},
+  {"n": 8, "nom": "La dalle pédagogique", "umap": "love over gold", "page": 11, "lat": 44.398728, "lon": 2.682406, "alt": 633.06, "w3w": "affilage.naviguons.musette"},
+  {"n": 9, "nom": "L'éperon de la tournelle", "umap": "éperon de la tournelle", "page": 12, "lat": 44.398716, "lon": 2.682127, "alt": 631.85, "w3w": "blagueur.douanier.superposer"},
+  {"n": 10, "nom": "Barbacane", "umap": "barbacane", "page": 13, "lat": 44.398892, "lon": 2.68207, "alt": 644.52, "w3w": "surpayer.effilage.exprimons"},
+  {"n": 11, "nom": "Le dièdre incipit", "umap": "dièdre incipit", "page": 14, "lat": 44.398865, "lon": 2.682009, "alt": 642.14, "w3w": "dernier.calcaire.moralement"},
+  {"n": 12, "nom": "Le menhir", "umap": "menhir", "page": 15, "lat": 44.39881, "lon": 2.681668, "alt": 641.49, "w3w": "moralement.pommier.chiffrant"},
+  {"n": 13, "nom": "Le précepteur répétitif", "umap": null, "page": 15, "lat": 44.398804, "lon": 2.681647, "alt": 641.32, "w3w": "opinons.météore.enfance"},
+  {"n": 14, "nom": "Le dolmen", "umap": "Tank", "page": 16, "lat": 44.399084, "lon": 2.680559, "alt": 652.68, "w3w": "réducteur.robuste.tatoueur",
+   "passages": [
+    {"nom": "Passage 1", "niveau": "assez difficile", "description": "tracé bleu, face longue"},
+    {"nom": "Passage 2", "niveau": "facile", "description": "tracé jaune, face longue"},
+    {"nom": "Passage 5", "niveau": "facile", "description": "tracé jaune"},
+    {"nom": "Sans numéro", "niveau": "facile", "description": "tracé jaune, à droite de la face longue"},
+    {"nom": "Sans numéro", "niveau": "difficile", "description": "tracé rouge, sur l'arête"}
+   ],
+   "note_passages": "Les numéros 3 et 4 ne sont pas lisibles sur les photos du topo."},
+  {"n": 15, "nom": "Le petit violent", "umap": "Le petit Violent", "page": 17},
+  {"n": 16, "nom": "Dynamomètre à biceps", "umap": "Dynamomètre à biceps", "page": 17, "lat": 44.399, "lon": 2.680386, "alt": 650.44, "w3w": "année.concluons.désabonner"},
+  {"n": 17, "nom": "La grotte en anse de panier", "umap": "La grotte en anse de panier", "page": 18, "lat": 44.398784, "lon": 2.680574, "alt": 642.40, "w3w": "entrer.supérieur.sucrerie"},
+  {"n": 18, "nom": "Le hurlement du puceron", "umap": "Le hurlement du puceron", "page": 19, "lat": 44.398784, "lon": 2.680499, "alt": 643.40, "w3w": "imitant.survolons.ajout"},
+  {"n": 19, "nom": "Le ramonage misanthrope", "umap": "Ramonage misanthrope", "page": 20, "lat": 44.398866, "lon": 2.679518, "alt": 642.95, "w3w": "nordique.raser.façon"},
+  {"n": 20, "nom": "Le lapiaz incliné", "umap": "lapiaz incliné", "page": 21, "lat": 44.398733, "lon": 2.679028, "alt": 634.72, "w3w": "larme.entrain.indicateur"},
+  {"n": 21, "nom": "L'hélicon méridional", "umap": null, "page": 21, "lat": 44.398705, "lon": 2.679028, "approx": true},
+  {"n": 22, "nom": "La dalle à Garrigou", "umap": "Dalle à Garrigou", "page": 22, "lat": 44.398811, "lon": 2.67876, "alt": 639.25, "w3w": "mâchoire.sirop.crevette",
+   "passages": [
+    {"nom": "1", "niveau": "facile", "description": "traversée jaune le long du haut de la dalle"},
+    {"nom": "2", "niveau": "peu difficile", "description": "tracé vert, à gauche"},
+    {"nom": "3", "niveau": "assez difficile", "description": "tracé bleu, au centre"},
+    {"nom": "4", "niveau": "facile", "description": "tracé jaune, dans la fissure de droite"},
+    {"nom": "5", "niveau": "peu difficile", "description": "traversée verte du bloc annexe"},
+    {"nom": "Bloc annexe", "niveau": "très difficile", "description": "tracé pointillé noir et blanc"}
+   ],
+   "note_passages": "Le numéro 7 apparaît en bas à droite de la dalle, sans tracé. Les noms et cotations exactes restent à compléter."}
+ ]
+}
